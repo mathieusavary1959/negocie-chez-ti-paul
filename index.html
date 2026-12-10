@@ -89,7 +89,7 @@ body{background:var(--nuit);color:#fff;font-family:'Work Sans',sans-serif;overfl
 .table-no{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4.6vw,62px);line-height:1;text-align:left}
 .service-tag{display:inline-block;margin-top:6px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.25em;padding:4px 16px;border:2px solid var(--neon-jaune);border-radius:8px}
 .minuteur{background:#101014;border:2px solid #3a3a42;border-radius:12px;padding:8px 22px;text-align:center}
-.minuteur .chiffres{font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:1}
+.minuteur .chiffres{font-family:'Bebas Neue',sans-serif;font-size:min(58px,8.5vh);line-height:1}
 .minuteur .etiquette{font-size:11px;letter-spacing:.3em;color:var(--doux)}
 .minuteur.brule{border-color:#ff2d2d;animation:secoue .4s infinite}
 .minuteur.brule .chiffres{color:#ff2d2d;text-shadow:0 0 22px rgba(255,45,45,.85)}
@@ -103,12 +103,12 @@ body{background:var(--nuit);color:#fff;font-family:'Work Sans',sans-serif;overfl
 .ticket::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#0A0A0E;box-shadow:inset 0 2px 5px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.35)}
 .ticket-head{text-align:center;margin-bottom:8px}
 .ticket-head .bon{font-family:'Special Elite',monospace;font-size:14px;letter-spacing:.35em;color:#6b6257}
-.ticket-head h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,3.6vw,46px);letter-spacing:.05em;margin:4px 0}
+.ticket-head h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,min(3.6vw,5.2vh),46px);letter-spacing:.05em;margin:4px 0}
 .pointilles{border-top:2px dashed #b9ad96;margin:12px 0}
-.ticket-q{font-size:clamp(21px,2.7vw,31px);font-weight:800;margin-bottom:12px;line-height:1.25}
+.ticket-q{font-size:clamp(20px,min(2.7vw,3.6vh),31px);font-weight:800;margin-bottom:12px;line-height:1.25}
 .ligne-choix{display:flex;align-items:flex-start;gap:16px;padding:10px 6px;border-bottom:1px dotted #c9bfa9;opacity:0;animation:monte .45s ease forwards}
 .ligne-choix .lettre{font-family:'Special Elite',monospace;font-size:22px;font-weight:bold;color:#fff;background:var(--encre);border-radius:50%;min-width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ligne-choix .txt{font-size:clamp(16px,2vw,21px);font-weight:600;padding-top:6px}
+.ligne-choix .txt{font-size:clamp(15px,min(2vw,2.6vh),21px);font-weight:600;padding-top:6px}
 .ticket-foot{display:flex;justify-content:space-between;margin-top:12px;font-family:'Special Elite',monospace;font-size:14px;color:#6b6257}
 .nav{width:min(1060px,96vw);display:flex;justify-content:space-between;align-items:center;margin-top:1.6vh}
 .brule-msg{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.12em;display:none;color:#ff2d2d;text-shadow:0 0 18px rgba(255,45,45,.75)}
@@ -119,6 +119,19 @@ body{background:var(--nuit);color:#fff;font-family:'Work Sans',sans-serif;overfl
 
 @media (max-height:760px){
   .ecran{padding:2vh 4vw}
+  #jeu .ticket{padding:18px 40px 12px}
+  #jeu .pointilles{margin:7px 0}
+  #jeu .ligne-choix{padding:6px 6px}
+  #jeu .ligne-choix .lettre{min-width:32px;height:32px;font-size:19px}
+  #jeu .ligne-choix .txt{padding-top:3px}
+  #jeu .ticket-head{margin-bottom:4px}
+  #jeu .ticket-q{margin-bottom:8px}
+  #jeu .ticket-foot{margin-top:7px}
+  #jeu .hud{margin-bottom:.5vh}
+  #jeu .salle{margin-bottom:.5vh}
+  #jeu .table-no{font-size:clamp(30px,min(4.6vw,7vh),62px)}
+  #jeu .nav{margin-top:1vh}
+  #jeu .nav .btn{padding:10px 26px}
   .chaine{height:30px}
   .panneau{padding:8px 26px 8px 38px;font-size:clamp(26px,min(3.8vw,6.8vh),50px)}
   .plaque{padding:12px 34px}
@@ -134,6 +147,16 @@ body{background:var(--nuit);color:#fff;font-family:'Work Sans',sans-serif;overfl
   .plaque-nom{font-size:clamp(28px,min(4.4vw,6vh),56px)}
   .chaine{height:22px}
   .panneau{border-width:4px}
+}
+
+@media (max-height:640px){
+  #jeu .ticket{padding:12px 34px 8px}
+  #jeu .ligne-choix{padding:4px 6px}
+  #jeu .minuteur .chiffres{font-size:44px}
+  #jeu .minuteur{padding:5px 16px}
+  #jeu .service-tag{font-size:14px;padding:2px 12px}
+  #jeu .rail{height:10px}
+  #jeu .ticket-q{font-size:clamp(18px,min(2.7vw,3.2vh),31px)}
 }
 </style>
 </head>
