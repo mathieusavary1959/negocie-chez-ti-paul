@@ -35,7 +35,7 @@ body{background:var(--nuit);color:#fff;font-family:'Work Sans',sans-serif;overfl
 .buzz{animation:buzz 3.1s infinite}
 @keyframes buzz{0%,100%{opacity:1}50%{opacity:.92}}
 /* Écrans */
-.ecran{display:none;position:relative;z-index:1;height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:4vh 4vw;text-align:center}
+.ecran{display:none;position:relative;z-index:1;min-height:100vh;height:auto;flex-direction:column;align-items:center;justify-content:center;padding:4vh 4vw;text-align:center}
 .ecran.actif{display:flex;animation:fondu .5s ease}
 @keyframes fondu{from{opacity:0}to{opacity:1}}
 /* Devanture */
