@@ -131,7 +131,9 @@ body{background:var(--nuit);color:#fff;font-family:'Work Sans',sans-serif;overfl
   #jeu .hud{margin-bottom:.5vh}
   #jeu .salle{margin-bottom:.5vh}
   #jeu .table-no{font-size:clamp(30px,min(4.6vw,7vh),62px)}
-  #jeu .nav{margin-top:1vh}
+  #jeu .nav{margin-top:1vh;padding-right:190px}
+  .btn-plein-ecran{position:fixed;right:16px;bottom:14px;z-index:60;background:rgba(10,10,10,.78);color:#f2ede6;border:1px solid rgba(255,255,255,.35);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;padding:9px 18px;border-radius:10px;cursor:pointer}
+  .btn-plein-ecran:hover{border-color:#ffb020;color:#ffb020}
   #jeu .nav .btn{padding:10px 26px}
   .chaine{height:30px}
   .panneau{padding:8px 26px 8px 38px;font-size:clamp(26px,min(3.8vw,6.8vh),50px)}
@@ -305,6 +307,16 @@ document.addEventListener('keydown',e=>{
   if(e.key==="ArrowRight") clauseSuiv();
   if(e.key==="ArrowLeft") clausePrec();
   if(e.key===" "){e.preventDefault(); repartirChrono();}
+});
+</script>
+<button class="btn-plein-ecran" id="btnPleinEcran" onclick="basculerPleinEcran()">Plein écran</button>
+<script>
+function basculerPleinEcran(){
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(function(){});
+}
+document.addEventListener('fullscreenchange',function(){
+  document.getElementById('btnPleinEcran').textContent = document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran';
 });
 </script>
 </body>
